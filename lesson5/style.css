@@ -1,0 +1,91 @@
+
+.container {
+    background-color: red;
+}
+
+.container .navbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.container .navbar .logo img {
+    width: 40px;
+    height: 40px;
+}
+
+.container .navbar .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.container .navbar .menu {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+} 
+
+.container .navbar .auth {
+     display: flex;
+     align-items: center;
+     gap: 10px
+}
+/* 1. Desktop Styles (Above 1024px) */
+
+.container .navbar .logo-tablet {
+    display: none;
+}
+
+
+/* 2. Tablet Styles (Below 1024px) */
+@media (max-width: 1024px) {
+  .container .navbar .menu {
+    display: none;
+  }
+
+  .container .navbar .logo-tablet {
+    display: block;
+  }
+}
+
+/* 3. Mobile Styles (Below 768px) */
+@media (max-width: 768px) {
+
+  .container .navbar .auth {
+    display: none;
+  }
+
+  .container .navbar .logo-tablet{
+    order: 1;
+  }
+
+    .container .navbar .logo{
+    order: 0;
+  }
+
+}
+
+.content-1 {
+    display: flex;
+}
+
+.content-1 .right-content {
+    display: flex;
+
+}
+.content-1 .right-content .parent-list-img {
+    display: flex;
+    align-items: center;
+}
+
+.content-1 .right-content .list-img img {
+    width: 272px;
+    height: 300px;
+
+}
+
+.content-1 .right-content .main-img {
+   width: 272px;
+    height: 400px;
+}

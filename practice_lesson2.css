@@ -1,0 +1,54 @@
+p, span {
+    font-style: oblique;
+}
+
+/* 15 thuộc tính CSS, */
+
+/* color:red */
+/* text-align: center */
+/* background-color:red */
+/* height: 30px; */
+/* line-height: 30px; */
+/* text-decoration */
+/* font-weight: 800; */
+/* text-transform: uppercase; */
+/* cursor: pointer; */
+/* font-style: oblique; */
+/* border: 1px solid black */ 
+/* font-size: 30px;  */
+
+.textColor {
+    color: red;
+}
+
+.title {
+    color: gray;
+    text-align: center;
+    background-color: gainsboro;
+    height: 40px;
+    line-height: 40px;
+    font-size: 30px; 
+    /* padding: 8px; */
+}
+/* external CSS, selector class */
+.textBole {
+    color: salmon;
+    text-decoration: underline;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+/* external CSS, selector ID */
+/* #textBole {
+    color: salmon;
+    text-decoration: underline;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+} */
+
+.product1 {
+    width: 300px;
+    border: 1px solid black;
+}

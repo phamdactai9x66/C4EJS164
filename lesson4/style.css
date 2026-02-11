@@ -1,0 +1,59 @@
+
+
+img {
+    object-fit: cover;
+}
+
+.container .navbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.container .navbar .logo {
+    width: 42px;
+    height: 42px;
+}
+
+.container .navbar .menu {
+    display: flex;
+    gap: 10px;
+}
+
+.container .navbar .input-search {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.main-content .content-1 {
+    display: flex;
+}
+
+.main-content .content-1 .total-students {
+    display: flex;
+}
+
+.main-content .content-1 .total-students img{
+   width: 64px;
+   height: 64px;
+   border-radius: 50%;
+   border: 3px solid white;
+   box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+   margin-left: -20px;
+}
+
+.main-content .content-1 .total-students .count-total-students {
+      width: 64px;
+   height: 64px;
+   border-radius: 50%;
+   border: 3px solid white;
+   box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+   margin-left: -20px;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   background-color: #A4074D;
+   color: white;
+   font-weight: 800
+}

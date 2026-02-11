@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trình Thay Đổi Màu Nền</title>
+    <style>
+      /* Thiết lập cơ bản và phông chữ */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: #f0f2f5;
+        transition: background-color 0.5s ease; /* Hiệu ứng đổi màu mượt */
+      }
+
+      /* Giao diện tiêu đề */
+      h1 {
+        font-size: 3rem;
+        color: #333;
+        margin-bottom: 2rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Thiết kế nút bấm */
+      #btn-start {
+        padding: 15px 40px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: white;
+        background-color: #007bff;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      #btn-start:hover {
+        background-color: #0056b3;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+      }
+
+      #btn-start:active {
+        transform: translateY(0);
+      }
+
+      /* Hiển thị mã màu hiện tại */
+      #color-code {
+        margin-top: 20px;
+        font-family: monospace;
+        font-size: 1.1rem;
+        color: #555;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 5px 15px;
+        border-radius: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Chào mừng bạn!</h1>
+
+    <button id="btn-start">Bắt đầu</button>
+
+    <div id="color-code">Màu nền: #f0f2f5</div>
+
+    <script>
+      const btn = document.getElementById("btn-start");
+      const colorText = document.getElementById("color-code");
+
+      // Hàm tạo màu Hex ngẫu nhiên
+      function getRandomColor() {
+        const letters = "0123456789ABCDEF";
+        let color = "#";
+        for (let i = 0; i < 6; i++) {
+          color += letters[Math.floor(Math.random() * 16)];
+        }
+        return color;
+      }
+
+      // Sự kiện click nút
+      btn.addEventListener("click", () => {
+        const newColor = getRandomColor();
+        document.body.style.backgroundColor = newColor;
+        colorText.textContent = `Màu nền: ${newColor}`;
+
+        // Tự động điều chỉnh màu chữ tiêu đề để dễ đọc hơn
+        const brightness = parseInt(newColor.substring(1), 16);
+        if (brightness > 0xffffff / 2) {
+          document.querySelector("h1").style.color = "#333";
+        } else {
+          document.querySelector("h1").style.color = "#fff";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kéo Thả Hoán Đổi Vị Trí</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        background-color: #f4f7f6;
+      }
+
+      h3 {
+        color: #2c3e50;
+        margin-bottom: 20px;
+      }
+
+      /* Kho chứa ban đầu */
+      .source-zone {
+        display: flex;
+        gap: 15px;
+        padding: 20px;
+        border: 2px solid #ccc;
+        background: white;
+        border-radius: 12px;
+        margin-bottom: 50px;
+        min-width: 400px;
+        justify-content: center;
+      }
+
+      /* 6 ô mục tiêu nằm cùng 1 hàng */
+      .grid-row {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+      }
+
+      .box {
+        width: 100px;
+        height: 100px;
+        border: 2px dashed #7f8c8d;
+        background-color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        transition: background 0.2s;
+      }
+
+      /* Các khối vuông có thể kéo */
+      .item {
+        width: 80px;
+        height: 80px;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: grab;
+        border-radius: 8px;
+        font-weight: bold;
+        font-size: 24px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        user-select: none;
+      }
+
+      .dragging {
+        opacity: 0.4;
+        transform: scale(0.9);
+      }
+
+      .hovered {
+        background-color: #dfe6e9;
+        border-color: #3498db;
+      }
+    </style>
+  </head>
+  <body>
+    <h3>KHO HÌNH VUÔNG</h3>
+    <div class="source-zone" id="source">
+      <div class="item" draggable="true" style="background-color: #e74c3c">
+        Alice
+      </div>
+      <div class="item" draggable="true" style="background-color: #2ecc71">
+        Bob
+      </div>
+      <div class="item" draggable="true" style="background-color: #3498db">
+        Charlie
+      </div>
+      <div class="item" draggable="true" style="background-color: #f1c40f">
+        David
+      </div>
+      <div class="item" draggable="true" style="background-color: #f1c40f">
+        Eve
+      </div>
+      <div class="item" draggable="true" style="background-color: #f1c40f">
+        MindX
+      </div>
+    </div>
+
+    <h3>6 Ô TRÊN CÙNG MỘT HÀNG</h3>
+    <div class="grid-row">
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+    </div>
+
+    <script>
+      const items = document.querySelectorAll(".item");
+      const containers = document.querySelectorAll(".box, .source-zone");
+
+      items.forEach((item) => {
+        item.addEventListener("dragstart", () => {
+          item.classList.add("dragging");
+        });
+
+        item.addEventListener("dragend", () => {
+          item.classList.remove("dragging");
+        });
+      });
+
+      containers.forEach((container) => {
+        container.addEventListener("dragover", (e) => {
+          e.preventDefault(); // Cho phép thả
+          container.classList.add("hovered");
+        });
+
+        container.addEventListener("dragleave", () => {
+          container.classList.remove("hovered");
+        });
+
+        container.addEventListener("drop", (e) => {
+          e.preventDefault();
+          container.classList.remove("hovered");
+
+          const draggingItem = document.querySelector(".dragging");
+          if (!draggingItem) return;
+
+          // Lấy ô hiện tại của phần tử đang kéo (cha cũ)
+          const currentParent = draggingItem.parentElement;
+
+          // Kiểm tra nếu ô đích đã có item khác bên trong
+          const targetItem = container.querySelector(".item");
+
+          if (targetItem && container !== currentParent) {
+            // HOÁN ĐỔI VỊ TRÍ:
+            // Đưa item đang đứng ở ô đích về lại ô cũ của item đang kéo
+            currentParent.appendChild(targetItem);
+            // Đưa item đang kéo vào ô đích
+            container.appendChild(draggingItem);
+          } else {
+            // Nếu ô trống, chỉ cần thêm vào
+            container.appendChild(draggingItem);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
